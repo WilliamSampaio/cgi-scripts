@@ -1,0 +1,5 @@
+scripts/script.cs/bin/
+scripts/script.cs/obj/
+scripts/script.rs/target/
+scripts/script.rs/Cargo.lock
+.git/
