@@ -2,7 +2,7 @@
 
 $lang = 'PHP';
 
-// o binário CLI do PHP não envia cabeçalhos HTTP: é preciso imprimi-los manualmente
+// the PHP CLI binary does not send HTTP headers, so we print them ourselves
 echo "Content-Type: text/html\n\n";
 
 ?>

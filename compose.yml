@@ -4,5 +4,5 @@ services:
     build: .
     restart: unless-stopped
     ports:
-      # só a sua máquina acessa: o console web executa qualquer comando
+      # local learning server: only reachable from this machine
       - 127.0.0.1:8888:80
