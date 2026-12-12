@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <img alt="Linguagens" src="https://img.shields.io/badge/linguagens-11-8a2be2">
+  <img alt="Linguagens" src="https://img.shields.io/badge/linguagens-10-8a2be2">
   <img alt="Servidor web" src="https://img.shields.io/badge/servidor-lighttpd-1e90ff">
   <img alt="Docker" src="https://img.shields.io/badge/roda%20no-Docker-2496ed?logo=docker&logoColor=white">
   <img alt="Propósito" src="https://img.shields.io/badge/prop%C3%B3sito-aprender-2ed43a">
@@ -18,7 +18,7 @@
 
 Já se perguntou como os sites ficaram interativos antes dos frameworks, servidores de aplicação e APIs?
 A resposta é o **CGI**, a _Common Gateway Interface_, e este repositório mostra ele funcionando em
-**11 linguagens** num único servidor web, que sobe com um só comando.
+**10 linguagens** num único servidor web, que sobe com um só comando.
 
 Cada exemplo é um pequeno "Hello world!", para que a linguagem não atrapalhe a ideia.
 E a ideia é simples: **qualquer programa que escreve na saída padrão pode ser uma página web.**
@@ -73,7 +73,6 @@ print("<h1>Hello world!</h1>")
 | C | compilada (gcc) | [script.c](scripts/script.c) | [/cgi-bin/script.cgi](http://localhost:8888/cgi-bin/script.cgi) |
 | C# | compilada (.NET 10 Native AOT) | [script.cs/](scripts/script.cs/Program.cs) | [/cgi-bin/script_csharp/ScriptCGI](http://localhost:8888/cgi-bin/script_csharp/ScriptCGI) |
 | Go | compilada (binário estático) | [script.go](scripts/script.go) | [/cgi-bin/script_go/script-go](http://localhost:8888/cgi-bin/script_go/script-go) |
-| Java | compilada (GraalVM native image) | [script.java](scripts/script.java) | [/cgi-bin/script_java/script-java](http://localhost:8888/cgi-bin/script_java/script-java) |
 | Lua | interpretada | [script.lua](scripts/script.lua) | [/cgi-bin/script.lua](http://localhost:8888/cgi-bin/script.lua) |
 | Perl | interpretada | [script.pl](scripts/script.pl) | [/cgi-bin/script.pl](http://localhost:8888/cgi-bin/script.pl) |
 | PHP | interpretada | [script.php](scripts/script.php) | [/cgi-bin/script.php](http://localhost:8888/cgi-bin/script.php) |
@@ -100,8 +99,8 @@ como argumento. Os programas compilados são executáveis nativos que o lighttpd
 **A imagem Docker.** O [Dockerfile](Dockerfile) usa um
 [build multi-stage](https://docs.docker.com/build/building/multi-stage/): cada linguagem compilada é
 construída no seu próprio estágio, com suas próprias ferramentas, e só os binários finais vão para uma
-imagem Alpine pequena com o lighttpd e os interpretadores. C# e Java são compilados antecipadamente
-(Native AOT e GraalVM `native-image`), então iniciam rápido, o que importa muito no CGI, onde
+imagem Alpine pequena com o lighttpd e os interpretadores. O C# é compilado antecipadamente
+(Native AOT), então inicia rápido, o que importa muito no CGI, onde
 **cada requisição inicia um processo novo**.
 
 **Curiosidade sobre o PHP.** O binário de linha de comando do PHP não envia cabeçalhos HTTP, então o

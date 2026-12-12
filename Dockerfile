@@ -17,12 +17,6 @@ FROM golang:1.27-alpine3.25 AS go
 COPY scripts/script.go /src/script.go
 RUN CGO_ENABLED=0 go build -ldflags="-s -w" -o /out/script-go /src/script.go
 
-# Java (GraalVM native-image: static native binary linked with musl, no JVM needed)
-FROM ghcr.io/graalvm/native-image-community:25-muslib AS java
-COPY scripts/script.java /src/script.java
-RUN mkdir /out && javac -d /build /src/script.java \
- && native-image --static --libc=musl -cp /build Script -o /out/script-java
-
 # Rust
 FROM rust:1.100-alpine3.25 AS rust
 COPY scripts/script.rs /src
@@ -49,7 +43,6 @@ COPY scripts/script.lua scripts/script.php scripts/script.pl scripts/script.py \
 COPY --from=c      /out/script.cgi                    ${CGI_BIN}/script.cgi
 COPY --from=csharp /out/ScriptCGI                     ${CGI_BIN}/script_csharp/ScriptCGI
 COPY --from=go     /out/script-go                     ${CGI_BIN}/script_go/script-go
-COPY --from=java   /out/script-java                   ${CGI_BIN}/script_java/script-java
 COPY --from=rust   /src/target/release/script-rust    ${CGI_BIN}/script_rust/script-rust
 
 EXPOSE 80
