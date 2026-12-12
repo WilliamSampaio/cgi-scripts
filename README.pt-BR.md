@@ -114,25 +114,11 @@ imagem Alpine pequena com o lighttpd e os interpretadores. C# e Java são compil
 ├── assets/            logo (icon.svg) e banner (banner.svg)
 ├── scripts/           um "Hello world!" por linguagem
 ├── index.html         página inicial com links para todos os exemplos
-├── console.html       exemplo avançado: um console web (veja abaixo)
-├── console.sh         script CGI por trás do console web
 ├── lighttpd.conf      configuração do servidor web
 ├── mod_cgi.conf       configuração do CGI: extensão → interpretador
 ├── Dockerfile         build multi-stage de tudo
 └── compose.yml        sobe o servidor na porta 8888
 ```
-
-## 🧪 Exemplo avançado: console web
-
-O [console.html](console.html) é uma página que envia comandos para o [console.sh](console.sh) via AJAX
-e mostra a saída, como um terminal no navegador. Ele mostra como o CGI trata requisições `GET` e `POST`
-e lê o corpo da requisição pela entrada padrão.
-
-> [!WARNING]
-> O console executa **qualquer comando** no servidor, sem autenticação. Esse é justamente o objetivo
-> da demonstração, mas significa que você **nunca deve expor este container na internet** ou em redes
-> em que não confia. Por isso o [compose.yml](compose.yml) escuta só em `127.0.0.1`: apenas a sua
-> máquina consegue acessá-lo.
 
 ## ➕ Adicione sua linguagem
 
