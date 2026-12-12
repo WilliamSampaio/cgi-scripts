@@ -131,7 +131,8 @@ requests and reads the request body from stdin.
 > [!WARNING]
 > The console runs **any command** on the server, with no authentication. That's the whole point of
 > the demo, but it means you should **never expose this container to the internet** or to networks
-> you don't trust. Keep it on your own machine.
+> you don't trust. That's why [compose.yml](compose.yml) only listens on `127.0.0.1`: only your
+> own machine can reach it.
 
 ## ➕ Add your own language
 

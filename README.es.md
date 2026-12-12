@@ -135,7 +135,8 @@ y lee el cuerpo de la petición desde la entrada estándar.
 > [!WARNING]
 > La consola ejecuta **cualquier comando** en el servidor, sin autenticación. Ese es justamente el
 > objetivo de la demostración, pero significa que **nunca debes exponer este contenedor a internet**
-> ni a redes en las que no confías. Úsala solo en tu máquina.
+> ni a redes en las que no confías. Por eso [compose.yml](compose.yml) solo escucha en `127.0.0.1`:
+> únicamente tu máquina puede acceder a él.
 
 ## ➕ Agrega tu lenguaje
 
