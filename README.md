@@ -23,7 +23,7 @@ The answer is **CGI**, the _Common Gateway Interface_, and this repository shows
 Every example is a tiny "Hello world!" program, so the language never gets in the way of the
 idea. The idea is simple: **any program that writes to stdout can be a web page.**
 
-## ✨ Quick start
+## Quick start
 
 You only need [Docker](https://docs.docker.com/get-docker/) with Docker Compose.
 
@@ -35,7 +35,7 @@ docker compose up --build
 
 Open **http://localhost:8888** and click any language. That's it! 🎉
 
-## 🤔 What is CGI?
+## What is CGI?
 
 CGI is a standard from the early 1990s that lets a web server run an **external program** to answer
 a request. The server and the program talk through the most universal interface there is:
@@ -66,7 +66,7 @@ print("Content-Type: text/html\n")
 print("<h1>Hello world!</h1>")
 ```
 
-## 🗣️ The languages
+## The languages
 
 | Language | Type | Source | URL (after `docker compose up`) |
 |---|---|---|---|
@@ -81,7 +81,7 @@ print("<h1>Hello world!</h1>")
 | Rust | compiled (cargo) | [script.rs/](scripts/script.rs/src/main.rs) | [/cgi-bin/script_rust/script-rust](http://localhost:8888/cgi-bin/script_rust/script-rust) |
 | Shell | interpreted | [script.sh](scripts/script.sh) | [/cgi-bin/script.sh](http://localhost:8888/cgi-bin/script.sh) |
 
-## ⚙️ How it works
+## How it works
 
 **The web server.** [lighttpd](https://www.lighttpd.net/) serves the pages and uses `mod_cgi` to run
 anything inside `/cgi-bin/`. In [mod_cgi.conf](mod_cgi.conf), each file extension is mapped to the
@@ -106,7 +106,7 @@ Alpine image with lighttpd and the interpreters. C# is compiled ahead of time
 **PHP fun fact.** The PHP command-line binary doesn't send HTTP headers, so
 [script.php](scripts/script.php) prints its own `Content-Type` line, just like the other languages.
 
-## 📁 Project structure
+## Project structure
 
 ```
 .
@@ -119,7 +119,7 @@ Alpine image with lighttpd and the interpreters. C# is compiled ahead of time
 └── compose.yml        runs the server on port 8888
 ```
 
-## ➕ Add your own language
+## Add your own language
 
 Is your favorite language missing? Adding one is a great first contribution:
 
@@ -130,11 +130,11 @@ Is your favorite language missing? Adding one is a great first contribution:
 3. Add a link to [index.html](index.html) and a row to the table above.
 4. Run `docker compose up --build` and open your page.
 
-## 🤝 Contributing
+## Contributing
 
 Issues and pull requests are welcome: new languages, better explanations, translations, fixes.
 If you learned something here, a ⭐ helps other people find the project!
 
-## 📄 License
+## License
 
 [MIT](LICENSE): use, copy and adapt it freely, including for teaching.

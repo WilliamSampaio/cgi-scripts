@@ -24,7 +24,7 @@ solo comando.
 Cada ejemplo es un pequeño "Hello world!", para que el lenguaje no estorbe la idea.
 Y la idea es simple: **cualquier programa que escribe en la salida estándar puede ser una página web.**
 
-## ✨ Inicio rápido
+## Inicio rápido
 
 Solo necesitas [Docker](https://docs.docker.com/get-docker/) con Docker Compose.
 
@@ -36,7 +36,7 @@ docker compose up --build
 
 Abre **http://localhost:8888** y haz clic en cualquier lenguaje. ¡Listo! 🎉
 
-## 🤔 ¿Qué es CGI?
+## ¿Qué es CGI?
 
 CGI es un estándar de principios de los años 90 que permite a un servidor web ejecutar un
 **programa externo** para responder a una petición. El servidor y el programa se comunican por la
@@ -70,7 +70,7 @@ print("Content-Type: text/html\n")
 print("<h1>Hello world!</h1>")
 ```
 
-## 🗣️ Los lenguajes
+## Los lenguajes
 
 | Lenguaje | Tipo | Código | URL (después de `docker compose up`) |
 |---|---|---|---|
@@ -85,7 +85,7 @@ print("<h1>Hello world!</h1>")
 | Rust | compilado (cargo) | [script.rs/](scripts/script.rs/src/main.rs) | [/cgi-bin/script_rust/script-rust](http://localhost:8888/cgi-bin/script_rust/script-rust) |
 | Shell | interpretado | [script.sh](scripts/script.sh) | [/cgi-bin/script.sh](http://localhost:8888/cgi-bin/script.sh) |
 
-## ⚙️ Cómo funciona
+## Cómo funciona
 
 **El servidor web.** [lighttpd](https://www.lighttpd.net/) sirve las páginas y usa `mod_cgi` para
 ejecutar todo lo que está en `/cgi-bin/`. En [mod_cgi.conf](mod_cgi.conf), cada extensión de archivo
@@ -110,7 +110,7 @@ imagen Alpine pequeña con lighttpd y los intérpretes. C# se compila de forma a
 **Curiosidad sobre PHP.** El binario de línea de comandos de PHP no envía cabeceras HTTP, así que
 [script.php](scripts/script.php) imprime su propia línea `Content-Type`, igual que los demás lenguajes.
 
-## 📁 Estructura del proyecto
+## Estructura del proyecto
 
 ```
 .
@@ -123,7 +123,7 @@ imagen Alpine pequeña con lighttpd y los intérpretes. C# se compila de forma a
 └── compose.yml        levanta el servidor en el puerto 8888
 ```
 
-## ➕ Agrega tu lenguaje
+## Agrega tu lenguaje
 
 ¿Falta tu lenguaje favorito? Agregarlo es una excelente primera contribución:
 
@@ -134,11 +134,11 @@ imagen Alpine pequeña con lighttpd y los intérpretes. C# se compila de forma a
 3. Agrega un enlace en [index.html](index.html) y una fila en la tabla de arriba.
 4. Ejecuta `docker compose up --build` y abre tu página.
 
-## 🤝 Contribuir
+## Contribuir
 
 Los issues y pull requests son bienvenidos: nuevos lenguajes, mejores explicaciones, traducciones,
 correcciones. Si aprendiste algo aquí, una ⭐ ayuda a que otras personas encuentren el proyecto.
 
-## 📄 Licencia
+## Licencia
 
 [MIT](LICENSE): úsalo, cópialo y adáptalo libremente, incluso para enseñar.

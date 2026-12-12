@@ -23,7 +23,7 @@ A resposta é o **CGI**, a _Common Gateway Interface_, e este repositório mostr
 Cada exemplo é um pequeno "Hello world!", para que a linguagem não atrapalhe a ideia.
 E a ideia é simples: **qualquer programa que escreve na saída padrão pode ser uma página web.**
 
-## ✨ Começando
+## Começando
 
 Você só precisa do [Docker](https://docs.docker.com/get-docker/) com o Docker Compose.
 
@@ -35,7 +35,7 @@ docker compose up --build
 
 Abra **http://localhost:8888** e clique em qualquer linguagem. Pronto! 🎉
 
-## 🤔 O que é CGI?
+## O que é CGI?
 
 O CGI é um padrão do início dos anos 1990 que permite a um servidor web executar um **programa externo**
 para responder a uma requisição. O servidor e o programa conversam pela interface mais universal que existe:
@@ -66,7 +66,7 @@ print("Content-Type: text/html\n")
 print("<h1>Hello world!</h1>")
 ```
 
-## 🗣️ As linguagens
+## As linguagens
 
 | Linguagem | Tipo | Código | URL (depois do `docker compose up`) |
 |---|---|---|---|
@@ -81,7 +81,7 @@ print("<h1>Hello world!</h1>")
 | Rust | compilada (cargo) | [script.rs/](scripts/script.rs/src/main.rs) | [/cgi-bin/script_rust/script-rust](http://localhost:8888/cgi-bin/script_rust/script-rust) |
 | Shell | interpretada | [script.sh](scripts/script.sh) | [/cgi-bin/script.sh](http://localhost:8888/cgi-bin/script.sh) |
 
-## ⚙️ Como funciona
+## Como funciona
 
 **O servidor web.** O [lighttpd](https://www.lighttpd.net/) serve as páginas e usa o `mod_cgi` para
 executar tudo que está em `/cgi-bin/`. No [mod_cgi.conf](mod_cgi.conf), cada extensão de arquivo é
@@ -106,7 +106,7 @@ imagem Alpine pequena com o lighttpd e os interpretadores. O C# é compilado ant
 **Curiosidade sobre o PHP.** O binário de linha de comando do PHP não envia cabeçalhos HTTP, então o
 [script.php](scripts/script.php) imprime a própria linha `Content-Type`, igual às outras linguagens.
 
-## 📁 Estrutura do projeto
+## Estrutura do projeto
 
 ```
 .
@@ -119,7 +119,7 @@ imagem Alpine pequena com o lighttpd e os interpretadores. O C# é compilado ant
 └── compose.yml        sobe o servidor na porta 8888
 ```
 
-## ➕ Adicione sua linguagem
+## Adicione sua linguagem
 
 Sua linguagem favorita não está aqui? Adicioná-la é uma ótima primeira contribuição:
 
@@ -130,11 +130,11 @@ Sua linguagem favorita não está aqui? Adicioná-la é uma ótima primeira cont
 3. Adicione um link no [index.html](index.html) e uma linha na tabela acima.
 4. Rode `docker compose up --build` e abra a sua página.
 
-## 🤝 Contribuindo
+## Contribuindo
 
 Issues e pull requests são bem-vindos: novas linguagens, explicações melhores, traduções, correções.
 Se você aprendeu algo aqui, uma ⭐ ajuda outras pessoas a encontrar o projeto!
 
-## 📄 Licença
+## Licença
 
 [MIT](LICENSE): use, copie e adapte à vontade, inclusive para ensinar.
