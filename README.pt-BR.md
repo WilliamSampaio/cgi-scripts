@@ -11,6 +11,7 @@
   <img alt="Servidor web" src="https://img.shields.io/badge/servidor-lighttpd-1e90ff">
   <img alt="Docker" src="https://img.shields.io/badge/roda%20no-Docker-2496ed?logo=docker&logoColor=white">
   <img alt="Propósito" src="https://img.shields.io/badge/prop%C3%B3sito-aprender-2ed43a">
+  <img alt="Licença" src="https://img.shields.io/badge/licen%C3%A7a-MIT-ff8c00">
 </p>
 
 ---
@@ -147,3 +148,7 @@ Sua linguagem favorita não está aqui? Adicioná-la é uma ótima primeira cont
 
 Issues e pull requests são bem-vindos: novas linguagens, explicações melhores, traduções, correções.
 Se você aprendeu algo aqui, uma ⭐ ajuda outras pessoas a encontrar o projeto!
+
+## 📄 Licença
+
+[MIT](LICENSE): use, copie e adapte à vontade, inclusive para ensinar.

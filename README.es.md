@@ -11,6 +11,7 @@
   <img alt="Servidor web" src="https://img.shields.io/badge/servidor-lighttpd-1e90ff">
   <img alt="Docker" src="https://img.shields.io/badge/corre%20en-Docker-2496ed?logo=docker&logoColor=white">
   <img alt="Propósito" src="https://img.shields.io/badge/prop%C3%B3sito-aprender-2ed43a">
+  <img alt="Licencia" src="https://img.shields.io/badge/licencia-MIT-ff8c00">
 </p>
 
 ---
@@ -151,3 +152,7 @@ y lee el cuerpo de la petición desde la entrada estándar.
 
 Los issues y pull requests son bienvenidos: nuevos lenguajes, mejores explicaciones, traducciones,
 correcciones. Si aprendiste algo aquí, una ⭐ ayuda a que otras personas encuentren el proyecto.
+
+## 📄 Licencia
+
+[MIT](LICENSE): úsalo, cópialo y adáptalo libremente, incluso para enseñar.

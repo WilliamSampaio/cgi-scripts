@@ -11,6 +11,7 @@
   <img alt="Web server" src="https://img.shields.io/badge/server-lighttpd-1e90ff">
   <img alt="Docker" src="https://img.shields.io/badge/runs%20on-Docker-2496ed?logo=docker&logoColor=white">
   <img alt="Purpose" src="https://img.shields.io/badge/purpose-learning-2ed43a">
+  <img alt="License" src="https://img.shields.io/badge/license-MIT-ff8c00">
 </p>
 
 ---
@@ -147,3 +148,7 @@ Is your favorite language missing? Adding one is a great first contribution:
 
 Issues and pull requests are welcome: new languages, better explanations, translations, fixes.
 If you learned something here, a ⭐ helps other people find the project!
+
+## 📄 License
+
+[MIT](LICENSE): use, copy and adapt it freely, including for teaching.
