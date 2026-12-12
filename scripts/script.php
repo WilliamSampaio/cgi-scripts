@@ -2,6 +2,9 @@
 
 $lang = 'PHP';
 
+// o binário CLI do PHP não envia cabeçalhos HTTP: é preciso imprimi-los manualmente
+echo "Content-Type: text/html\n\n";
+
 ?>
 <html>
 
